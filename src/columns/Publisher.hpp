@@ -76,11 +76,6 @@ class Publisher {
    std::vector<float> &recvBuffer(int bufferId, int delay) {
       return mStore->getBuffer(bufferId, delay); }
 
-   long &recvNumActiveBuffer(int bufferId) { return mStore->getNumActive(bufferId); }
-   long &recvNumActiveBuffer(int bufferId, int delay) {
-      return mStore->getNumActive(bufferId, delay);
-   }
-
    SparseList<float> &recvActiveIndicesBuffer(int bufferId) {
       return mStore->getActiveIndices(bufferId);
    }
