@@ -144,7 +144,7 @@ int Publisher::publish(double lastUpdateTime) {
          std::copy(src, &src[mLayerCube.numItems], dest);
       }
    }
-   exchangeBorders(&mLayerCube.loc, 0);
+   exchangeBorders(0 /*delay*/);
    mStore->setLastUpdateTime(lastUpdateTime);
 
    return PV_SUCCESS;
@@ -163,9 +163,9 @@ void Publisher::copyForward(double lastUpdateTime) {
    }
 }
 
-int Publisher::exchangeBorders(const PVLayerLoc *loc, int delay /*default 0*/) {
-   PVHalo const *halo = &loc->halo;
-   if (halo->lt == 0 && halo->rt == 0 && halo->dn == 0 && halo->up == 0) {
+int Publisher::exchangeBorders(int delay) {
+   PVHalo const &halo = mLayerCube->loc.halo;
+   if (halo.lt == 0 && halo.rt == 0 && halo.dn == 0 && halo.up == 0) {
       return PV_SUCCESS;
    }
    int status = PV_SUCCESS;
@@ -173,6 +173,7 @@ int Publisher::exchangeBorders(const PVLayerLoc *loc, int delay /*default 0*/) {
 #ifdef PV_USE_MPI
    auto &requestsVector = mpiRequestsBuffer->getBuffer(delay, 0);
    pvAssert(requestsVector.empty());
+   int nbatch = mLayerCube->loc.nbatch;
 
 // Loop through batch.
 // The loop over batch elements probably belongs inside
@@ -181,7 +182,7 @@ int Publisher::exchangeBorders(const PVLayerLoc *loc, int delay /*default 0*/) {
 #ifndef NDEBUG
    int exchangeVectorSize = 2 * (mBorderExchanger->getNumNeighbors() - 1);
 #endif // NDEBUG
-   for (int b = 0; b < loc->nbatch; b++) {
+   for (int b = 0; b < nbatch; b++) {
       // don't send interior
       pvAssert(requestsVector.size() == (std::size_t)(b * exchangeVectorSize));
 

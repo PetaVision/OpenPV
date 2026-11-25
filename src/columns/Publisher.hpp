@@ -49,7 +49,6 @@ class Publisher {
     * an unnecessary border exchange.
     */
    void copyForward(double lastUpdateTime);
-   int exchangeBorders(const PVLayerLoc *loc, int delay = 0);
    int isExchangeFinished(int delay = 0);
 
    /**
@@ -71,6 +70,8 @@ class Publisher {
    Timer const *getIncreaseLevelWaitTimer() const { return mIncreaseLevelWaitTimer; }
 
   private:
+   int exchangeBorders(int delay);
+
    std::vector<float> &recvBuffer(int bufferId) { return mStore->getBuffer(bufferId); }
    std::vector<float> &recvBuffer(int bufferId, int delay) {
       return mStore->getBuffer(bufferId, delay); }
