@@ -164,7 +164,7 @@ void Publisher::copyForward(double lastUpdateTime) {
 }
 
 int Publisher::exchangeBorders(int delay) {
-   PVHalo const &halo = mLayerCube->loc.halo;
+   PVHalo const &halo = mLayerCube.loc.halo;
    if (halo.lt == 0 && halo.rt == 0 && halo.dn == 0 && halo.up == 0) {
       return PV_SUCCESS;
    }
@@ -173,7 +173,7 @@ int Publisher::exchangeBorders(int delay) {
 #ifdef PV_USE_MPI
    auto &requestsVector = mpiRequestsBuffer->getBuffer(delay, 0);
    pvAssert(requestsVector.empty());
-   int nbatch = mLayerCube->loc.nbatch;
+   int nbatch = mLayerCube.loc.nbatch;
 
 // Loop through batch.
 // The loop over batch elements probably belongs inside
