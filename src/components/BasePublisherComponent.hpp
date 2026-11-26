@@ -18,8 +18,6 @@
 #include "components/LayerUpdateController.hpp"
 #include "utils/Timer.hpp"
 
-#define MAX_F_DELAY 1001 // 21 // can have 0:MAX_F_DELAY-1 buffers of delay
-
 namespace PV {
 
 /**

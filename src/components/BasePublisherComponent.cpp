@@ -81,8 +81,6 @@ Response::Status BasePublisherComponent::communicateInitInfo(
 int BasePublisherComponent::increaseDelayLevels(int neededDelay) {
    if (mNumDelayLevels < neededDelay + 1)
       mNumDelayLevels = neededDelay + 1;
-   if (mNumDelayLevels > MAX_F_DELAY)
-      mNumDelayLevels = MAX_F_DELAY;
    return mNumDelayLevels;
 }
 
