@@ -557,10 +557,11 @@ int HebbianUpdater::update_dW(int arborID) {
       int nf          = preLoc->nf;
       long numKernels = mWeights->getNumDataPatchesOverall();
 
+// Can't parallelize over b because each batch element calls updateInd_dW() to modify the same
+// DeltaWeights data.
       for (int b = 0; b < nbatch; b++) {
          float const *preactBatchElement  = preactBuffers[b];
          float const *postactBatchElement = postactBuffers[b];
-// Shared weights done in parallel, parallel in numkernels
 #ifdef PV_USE_OPENMP_THREADS
 #pragma omp parallel for
 #endif
@@ -593,14 +594,15 @@ int HebbianUpdater::update_dW(int arborID) {
       if (mNormalizeDw) {
          for (long int &a : mNumPatchActivations[arborID]) { a = 0.0f; }
       }
-// Shared weights done in parallel, parallel in numkernels
-#ifdef PV_USE_OPENMP_THREADS
-#pragma omp parallel for collapse(2)
-#endif
+// Can't parallelize over b because each batch element calls updateInd_dW() to modify the same
+// DeltaWeights data.
       for (int b = 0; b < nbatch; b++) {
+         float const *preactBatchElement  = preactBuffers[b];
+         float const *postactBatchElement = postactBuffers[b];
+#ifdef PV_USE_OPENMP_THREADS
+#pragma omp parallel for
+#endif
          for (long kExt = 0; kExt < nExt; kExt++) {
-            float const *preactBatchElement  = preactBuffers[b];
-            float const *postactBatchElement = postactBuffers[b];
             updateInd_dW(arborID, preactBatchElement, postactBatchElement, kExt);
          }
       }
