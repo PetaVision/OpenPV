@@ -43,6 +43,10 @@ class SparseList {
       }
    }
 
+   void clear() {
+      mContents.clear();
+   }
+
    void reset(int width, int height, int features) {
       mWidth = width;
       mHeight = height;

@@ -160,7 +160,7 @@ Response::Status BasePublisherComponent::processCheckpointRead(double simTime) {
       mPublisher->wait(0 /*delay*/);
       // Publish::publish() does nonblocking MPI border exchange, so we have to clear the requests.
    }
-   updateAllActiveIndices();
+   // Do we have to do border exchange here? Or is it handled by SparseLayerBatchGatherScatter?
    return Response::SUCCESS;
 }
 
@@ -214,11 +214,6 @@ void BasePublisherComponent::publish(Communicator const *comm, double simTime) {
       mPublisher->copyForward(lastUpdateTime);
    }
 }
-
-// Updates active indices for all levels (delays) here
-void BasePublisherComponent::updateAllActiveIndices() { mPublisher->updateAllActiveIndices(); }
-
-void BasePublisherComponent::updateActiveIndices() { mPublisher->updateActiveIndices(0); }
 
 bool BasePublisherComponent::isExchangeFinished(int delay) {
    return mPublisher->isExchangeFinished(delay);

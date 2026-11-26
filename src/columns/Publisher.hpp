@@ -61,7 +61,6 @@ class Publisher {
 
    void increaseTimeLevel();
 
-   void updateAllActiveIndices();
    void updateActiveIndices(int delay = 0);
 
    Response::Status cleanup();
@@ -84,9 +83,9 @@ class Publisher {
    }
 
    bool mBroadcastFlag = false;
-   DataStore *mStore = nullptr;
+   DataStore *mStore   = nullptr;
 
-   PVLayerCube mLayerCube;
+   PVLayerCube mABufferCube; // A cube for the activity buffer that provides the input
    std::vector<Buffer<float>> mDenseBuffer; // Used for border exchange for sparse layer data.
    std::vector<SparseList<float>> mSparseActivity; // Used for sparse layer data
 

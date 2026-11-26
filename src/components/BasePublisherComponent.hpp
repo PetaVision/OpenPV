@@ -43,9 +43,6 @@ class BasePublisherComponent : public BaseObject {
     */
    int increaseDelayLevels(int neededDelay);
 
-   void updateAllActiveIndices();
-   void updateActiveIndices();
-
    /**
     * Returns true if the MPI exchange for the specified delay has finished;
     * false if it is still in process.

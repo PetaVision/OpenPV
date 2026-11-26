@@ -31,7 +31,6 @@ DataStore::DataStore(
    if (mSparseFlag) {
       mActiveIndices = std::make_shared<RingBuffer<SparseList<float>>>(
             numLevels, numBuffers, SparseList<float>(width, height, features));
-      mNumActive = std::make_shared<RingBuffer<long>>(numLevels, numBuffers);
    }
    else {
       mBuffer = std::make_shared<RingBuffer<std::vector<float>>>(
@@ -43,31 +42,12 @@ void DataStore::newLevelIndex() {
    mLastUpdateTimes->newLevel();
 
    if (isSparse()) {
-      mNumActive->newLevel();
       mActiveIndices->newLevel();
-      pvAssert(mNumActive->getCurrentLevel() == mLastUpdateTimes->getCurrentLevel());
       pvAssert(mActiveIndices->getCurrentLevel() == mLastUpdateTimes->getCurrentLevel());
    }
    else {
       mBuffer->newLevel();
       pvAssert(mBuffer->getCurrentLevel() == mLastUpdateTimes->getCurrentLevel());
-   }
-}
-
-void DataStore::updateActiveIndices(int bufferId, int level) {
-   if (!mSparseFlag) {
-      return;
-   }
-   std::vector<float> &activity = getBuffer(bufferId, level);
-
-   SparseList<float> &activeIndices = getActiveIndices(bufferId, level);
-   activeIndices.reset(0, 0, 0);
-   SparseEntry<float> entry;
-   for (int kex = 0; kex < getNumItems(); kex++) {
-      float a = activity[kex];
-      if (a != 0.0f) {
-         activeIndices.addEntry(kex, a);
-      }
    }
 }
 

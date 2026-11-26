@@ -55,14 +55,6 @@ class DataStore {
       return mActiveIndices->getBuffer(bufferId);
    }
 
-   void setNumActive(int bufferId, long numActive) { mNumActive->getBuffer(bufferId) = numActive; }
-
-   long &getNumActive(int bufferId, int level) { return mNumActive->getBuffer(level, bufferId); }
-
-   long &getNumActive(int bufferId) { return mNumActive->getBuffer(bufferId); }
-
-   void updateActiveIndices(int bufferId, int level);
-
    int getNumBuffers() const { return mNumBuffers; }
    int getNumLevels() const { return mNumLevels; }
    int getWidth() const { return mWidth; }
@@ -89,7 +81,6 @@ class DataStore {
 
    std::shared_ptr<RingBuffer<std::vector<float>>> mBuffer       = nullptr;
    std::shared_ptr<RingBuffer<double>> mLastUpdateTimes          = nullptr;
-   std::shared_ptr<RingBuffer<long>> mNumActive                  = nullptr;
    std::shared_ptr<RingBuffer<SparseList<float>>> mActiveIndices = nullptr;
 };
 
