@@ -118,7 +118,6 @@ int Publisher::publish(double lastUpdateTime) {
    int nbatch = mABufferCube.loc.nbatch;
 
    if (mStore->isSparse()) {
-      pvAssert(nbatch == static_cast<int>(mSparseActivity.size()));
       pvAssert(nbatch == static_cast<int>(mABufferCube.data.size()));
       PVLayerLoc const &loc = mABufferCube.loc;
       int width  = loc.nx + loc.halo.lt + loc.halo.rt;

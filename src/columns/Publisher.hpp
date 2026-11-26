@@ -87,7 +87,6 @@ class Publisher {
 
    PVLayerCube mABufferCube; // A cube for the activity buffer that provides the input
    std::vector<Buffer<float>> mDenseBuffer; // Used for border exchange for sparse layer data.
-   std::vector<SparseList<float>> mSparseActivity; // Used for sparse layer data
 
    BorderExchange *mBorderExchanger = nullptr;
 
