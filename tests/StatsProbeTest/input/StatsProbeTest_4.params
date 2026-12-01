@@ -1,8 +1,8 @@
 // StatsProbeTest_4.params
 //
 // Params file for testing StatsProbe.
-// An 8x8x1 PvpLayer is connected to an 8x8x1 ANNLayer, using a HyPerConn with
-// patch size 3x3, and all weights equal to one.
+// An 8x8x1 PvpLayer is connected to an 8x8x1 HyPerLayer, using a HyPerConn
+// with patch size 3x3, and all weights equal to one.
 //
 // The test runs for 16 timesteps with nbatch=4, and the PvpLayer has
 // displayPeriod=1, so the run uses 64 frames of the PvpLayer's input file.
@@ -68,7 +68,7 @@ PvpLayer "Input" = {
     writeStep                           = -1;
 };
 
-ANNLayer "Output" = {
+HyPerLayer "Output" = {
     initializeFromCheckpointFlag        = false;
     nxScale                             = 1;
     nyScale                             = 1;
@@ -76,11 +76,6 @@ ANNLayer "Output" = {
     phase                               = 1;
     mirrorBCflag                        = true;
     triggerLayerName                    = NULL;
-    VThresh                             = -3.40282e+38;
-    AMin                                = -3.40282e+38;
-    AMax                                = infinity;
-    AShift                              = 0;
-    VWidth                              = 0;
     InitVType                           = "ZeroV";
     updateGpu                           = false;
     sparseLayer                         = false;

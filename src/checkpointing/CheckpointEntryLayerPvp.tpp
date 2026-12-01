@@ -181,7 +181,7 @@ void CheckpointEntryLayerPvp<T>::writeSparseFile(
          static_cast<long>(numNeurons) != numNeuronsL,
          "Layer for checkpoint file \"%s\" has %ld neurons, which is currently too big for the "
          "sparse pvp file format.\n",
-         filename, numNeuronsL);
+         filename.c_str(), numNeuronsL);
    for (int i = 0; i < getNumIndices(); ++i) {
       for (int b = 0; b < getLayerLoc()->nbatch; ++b) {
          SparseList<T> &sparseList = sparseLists[b];

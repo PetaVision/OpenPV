@@ -122,8 +122,8 @@ int main(int argc, char *argv[]) {
 int checkInput(PVLayerLoc const *loc, float const *data, float val, bool extended) {
    int status = PV_SUCCESS;
 
-   int nx  = loc->nx + extended ? loc->halo.lt + loc->halo.rt : 0;
-   int ny  = loc->ny + extended ? loc->halo.dn + loc->halo.up : 0;
+   int nx  = loc->nx + (extended ? loc->halo.lt + loc->halo.rt : 0);
+   int ny  = loc->ny + (extended ? loc->halo.dn + loc->halo.up : 0);
    long nk = static_cast<long>(nx) * static_cast<long>(ny) * static_cast<long>(loc->nf);
 
    for (int k = 0; k < nk; k++) {
