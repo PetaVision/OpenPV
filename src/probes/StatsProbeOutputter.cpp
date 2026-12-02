@@ -52,7 +52,7 @@ void StatsProbeOutputter::printLayerStats(
    double average, sigma;
    stats.derivedStats(average, sigma);
    printStreamPtr->printf(
-         "%st==%6.1f b==%d N==%d Total==%g Min==%g Avg==%g%s Max==%g sigma==%g nnz==%d\n",
+         "%st==%6.1f b==%d N==%d Total==%#g Min==%#g Avg==%#g%s Max==%#g sigma==%#g nnz==%d\n",
          getMessage().c_str(),
          timestamp,
          batchIndex,
