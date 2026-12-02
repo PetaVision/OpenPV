@@ -90,7 +90,7 @@ class pvpOpen(object):
         #Allocate numpy array of type int64 to keep track of file positions
         outFramePos = np.zeros((self.numFrames)).astype(np.int64)
 
-        print("Building frame lookup for sparse pvp file")
+        # print("Building frame lookup for sparse pvp file")
         self.activeCount = 0
         self.activePerFrame = np.empty(self.numFrames, dtype=np.uint32)
         for frame in range(self.numFrames):
@@ -104,7 +104,7 @@ class pvpOpen(object):
 
             self.activePerFrame[frame] = numActive
 
-        print("Done")
+        # print("Done")
 
         #Restore file position
         self.pvpFile.seek(savePos, os.SEEK_SET)
