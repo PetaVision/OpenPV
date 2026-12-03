@@ -14,7 +14,7 @@
 #include <layers/HyPerLayer.hpp>
 
 int main(int argc, char *argv[]) {
-   float tolerance = 1.0e-5;
+   float tolerance = 1.0e-5f;
 
    PV::PV_Init pv_initObj(&argc, &argv, false /*do not allow unrecognized arguments*/);
    int rank   = pv_initObj.getWorldRank();
