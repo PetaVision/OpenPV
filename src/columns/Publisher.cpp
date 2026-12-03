@@ -36,7 +36,6 @@ Publisher::Publisher(
          name, nxExt, nyExt, loc->nf, numItems);
    mABufferCube.numItems   = numItems; // Number of items in one batch element
    mABufferCube.loc        = *loc;
-   mABufferCube.isExtended = true;
    mABufferCube.isSparse   = false; // ActivityBuffer is always dense; only the Publisher is sparse
    // To get the value of isSparse when the Publisher was instantiated, use mStore->isSparse().
    mABufferCube.data = std::vector<float const *>(loc->nbatch);

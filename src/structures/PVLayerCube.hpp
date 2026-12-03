@@ -15,7 +15,6 @@ namespace PV {
 struct PVLayerCube {
    long numItems; // number of items in data buffer
    PVLayerLoc loc;
-   bool isExtended;
    bool isSparse;
    std::vector<float const *> data; // pointer to data
    std::vector<SparseList<float> const *> activeIndices;
