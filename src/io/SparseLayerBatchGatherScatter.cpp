@@ -71,7 +71,6 @@ void SparseLayerBatchGatherScatter::gather(
                      mLayerLoc.nx * recvColumn,
                      mLayerLoc.ny * recvRow);
             }
-            // recvList.grow(nxExtGlobal, nyExtGlobal, mLayerLoc.halo.lt, mLayerLoc.halo.up);
             rootSparseList->merge(recvList);
          }
       }
