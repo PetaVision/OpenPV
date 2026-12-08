@@ -23,7 +23,7 @@ macro(pv_config_project)
   set(ICC_CPP_11X_FLAGS "")
 
   # Intel LLVM-based Compiler defaults
-  set(INTELLLVM_DEBUG_FLAGS -g;-O2)
+  set(INTELLLVM_DEBUG_FLAGS -g;-O0)
   set(INTELLLVM_RELEASE_FLAGS -O3;-DNDEBUG)
   set(INTELLLVM_OPENMP_FLAG "-qopenmp")
   set(INTELLLVM_SANITIZE_ADDRESS_CXX_FLAGS "")
