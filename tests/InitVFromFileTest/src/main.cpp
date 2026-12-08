@@ -48,7 +48,6 @@ PVLayerLoc createBroadcastLayerLoc(PV_Init &pv_initObj, std::string const &layer
          nbatchGlobal % globalMPIBatchDimension != 0,
          "The HyPerCol nbatch (%d) be a multiple of MPI Batch Dimension (%d).\n",
          nbatchGlobal, globalMPIBatchDimension);
-   int nbatchLocal = nbatchGlobal / nbatchLocal;
    int nf           = params.valueInt(layerName.c_str(), "nf", 1, false);
 
    PVLayerLoc loc;
@@ -80,7 +79,6 @@ PVLayerLoc createNonbroadcastLayerLoc(PV_Init &pv_initObj, std::string const &la
          nbatchGlobal % globalMPIBatchDimension != 0,
          "The HyPerCol nbatch (%d) be a multiple of MPI Batch Dimension (%d).\n",
          nbatchGlobal, globalMPIBatchDimension);
-   int nbatchLocal = nbatchGlobal / nbatchLocal;
    double nxFromColumn = params.value("column", "nx");
    double nxScale   = params.value(layerName.c_str(), "nxScale", 1, false);
    int nxGlobal     = static_cast<int>(std::nearbyint(nxFromColumn * nxScale));
