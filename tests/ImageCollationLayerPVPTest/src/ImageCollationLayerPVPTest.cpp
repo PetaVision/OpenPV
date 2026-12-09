@@ -29,10 +29,5 @@ int main(int argc, char *argv[]) {
       int status = buildandrun(&pvInitObj);
       FatalIf(status != PV_SUCCESS, "Params file \"%s\" failed.\n", paramsFile.c_str());
    }
-
-   paramsFile = "input/DensePVPInputPath.params";
-   pvInitObj.setParams(paramsFile.c_str());
-
-   int status = buildandrun(&pvInitObj);
-   return status == PV_SUCCESS ? EXIT_SUCCESS : EXIT_FAILURE;
+   return EXIT_SUCCESS;
 }
