@@ -44,7 +44,6 @@ Retina "test_border_activity_retina" = {
    writeStep = 1.0;
    initialWriteTime = 0.0;
    sparseLayer = false;
-   restart = false;
 
    foregroundRate = 1000;
    backgroundRate = 0;
@@ -65,7 +64,6 @@ ANNLayer "test_border_activity_layer" = {
    writeStep = 1.0;
    initialWriteTime = 0.0;
    sparseLayer = false;
-   restart = false;
    InitVType = "ZeroV";
    
    AMax = infinity;

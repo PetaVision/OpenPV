@@ -76,7 +76,6 @@ HyPerCol "column" = {
 //
 
 ConstantLayer "Retina" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1;
@@ -112,7 +111,6 @@ ConstantLayer "Retina" = {
 //};
 
 ANNLayer "Reconstruction" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -133,7 +131,6 @@ ANNLayer "Reconstruction" = {
 };
 
 ANNLayer "Error" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -154,7 +151,6 @@ ANNLayer "Error" = {
 };
 
 ANNLayer "V1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;

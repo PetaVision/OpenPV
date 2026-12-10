@@ -28,7 +28,6 @@ HyPerCol "column" = {
 
 
 ShrunkenPatchTestLayer "L0" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -49,7 +48,6 @@ ShrunkenPatchTestLayer "L0" = {
 
 
 ANNLayer "Lx2_with_unshrunken" = {
-    restart = 0;
     nxScale = 2;
     nyScale = 2;
     nf = 8;
@@ -69,7 +67,6 @@ ANNLayer "Lx2_with_unshrunken" = {
 
 
 ANNLayer "Lx4_with_unshrunken" = {
-    restart = 0;
     nxScale = 4;
     nyScale = 4;
     nf = 16;
@@ -89,7 +86,6 @@ ANNLayer "Lx4_with_unshrunken" = {
 
 
 ANNLayer "Lx2_with_shrunken" = {
-    restart = 0;
     nxScale = 2;
     nyScale = 2;
     nf = 8;
@@ -109,7 +105,6 @@ ANNLayer "Lx2_with_shrunken" = {
 
 
 ANNLayer "Lx4_with_shrunken" = {
-    restart = 0;
     nxScale = 4;
     nyScale = 4;
     nf = 16;
@@ -128,7 +123,6 @@ ANNLayer "Lx4_with_shrunken" = {
 };
 
 ANNLayer "Lx4_with_shrunken_tall" = {
-    restart = 0;
     nxScale = 4;
     nyScale = 4;
     nf = 16;
@@ -147,7 +141,6 @@ ANNLayer "Lx4_with_shrunken_tall" = {
 };
 
 ANNLayer "Lx4_with_shrunken_wide" = {
-    restart = 0;
     nxScale = 4;
     nyScale = 4;
     nf = 16;

@@ -32,7 +32,6 @@ HyPerCol "column" = {
 
 //The origional layer to be included
 ImportParamsLayer "orig" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1; // 8 outputs 
@@ -65,7 +64,6 @@ ImportParamsLayer "copy" = {
 
 //An output layer for the connection tests
 ANNLayer "output" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1; // 8 outputs 

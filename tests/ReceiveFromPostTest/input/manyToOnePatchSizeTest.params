@@ -14,7 +14,6 @@ HyPerCol "column" = {
 };
 
 ConstantLayer "input" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;
@@ -30,7 +29,6 @@ ConstantLayer "input" = {
 };
 
 ANNLayer "outputRecvPre" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 10;
@@ -50,7 +48,6 @@ ANNLayer "outputRecvPre" = {
 };
 
 ANNLayer "outputRecvPost" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 10;
@@ -70,7 +67,6 @@ ANNLayer "outputRecvPost" = {
 };
 
 ANNLayer "outputTest" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 10;

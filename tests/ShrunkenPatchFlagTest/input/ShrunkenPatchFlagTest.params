@@ -43,7 +43,6 @@ PvpLayer "input" = {
 };
 
 ANNLayer "noShrunkenFlag" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -63,7 +62,6 @@ ANNLayer "noShrunkenFlag" = {
 };
 
 ANNLayer "ShrunkenFlag" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -83,7 +81,6 @@ ANNLayer "ShrunkenFlag" = {
 };
 
 ANNLayer "comparison" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;

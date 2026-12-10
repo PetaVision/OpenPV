@@ -50,7 +50,6 @@ PvpLayer "Input" = {
 };
 
 ANNLayer "Downsampled" = {
-    restart                     = false;
     nxScale                     = 1;
     nyScale                     = 1;
     nf                          = 3;
@@ -77,7 +76,6 @@ Retina "RetinaOn" = {
     nf                          = 3;
     phase                       = 0;
     triggerLayerName            = NULL;
-    restart                     = false;
     mirrorBCflag                = true;
     spikingFlag                 = true;  // false (no quotes) is translated to 0
     
@@ -103,7 +101,6 @@ Retina "RetinaOff" = {
     nf                          = 3;
     phase                       = 0;
     triggerLayerName            = NULL;
-    restart                     = false;
     mirrorBCflag                = true;
     spikingFlag                 = true;  // false (no quotes) is translated to 0
     
@@ -124,7 +121,6 @@ Retina "RetinaOff" = {
 };
 
 LIFGap "LIFLayer" = {
-    restart                     = 0;
     nxScale                     = 1;
     nyScale                     = 1;
     nf                          = 3;

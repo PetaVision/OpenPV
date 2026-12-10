@@ -47,7 +47,6 @@ PvpLayer "input" = {
 };
 
 TriggerTestLayer "notrigger" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -63,7 +62,6 @@ TriggerTestLayer "notrigger" = {
 };
 
 TriggerTestLayer "trigger0" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -80,7 +78,6 @@ TriggerTestLayer "trigger0" = {
 };
 
 TriggerTestLayer "trigger1" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -97,7 +94,6 @@ TriggerTestLayer "trigger1" = {
 };
 
 TriggerTestLayer "trigger2" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;

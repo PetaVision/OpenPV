@@ -49,7 +49,6 @@ PvpLayer "Input" = {
 };
 
 ANNLayer "Output" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -68,7 +67,6 @@ ANNLayer "Output" = {
 };
 
 ANNLayer "Output1x1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -87,7 +85,6 @@ ANNLayer "Output1x1" = {
 };
 
 ANNLayer "Output3x3" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -106,7 +103,6 @@ ANNLayer "Output3x3" = {
 };
 
 ANNLayer "Output5x5" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -125,7 +121,6 @@ ANNLayer "Output5x5" = {
 };
 
 ANNLayer "Output7x7" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -144,7 +139,6 @@ ANNLayer "Output7x7" = {
 };
 
 ANNLayer "Comparison1x1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -163,7 +157,6 @@ ANNLayer "Comparison1x1" = {
 };
 
 ANNLayer "Comparison3x3" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -182,7 +175,6 @@ ANNLayer "Comparison3x3" = {
 };
 
 ANNLayer "Comparison5x5" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -201,7 +193,6 @@ ANNLayer "Comparison5x5" = {
 };
 
 ANNLayer "Comparison7x7" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;

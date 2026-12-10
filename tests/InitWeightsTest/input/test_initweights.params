@@ -31,7 +31,6 @@ HyPerCol "column" = {
 //
 
 ConstantLayer "Retina" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1;
@@ -69,7 +68,6 @@ ConstantLayer "Retina" = {
 
 
 ANNLayer "L0" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;
@@ -89,7 +87,6 @@ ANNLayer "L0" = {
 };
 
 ANNLayer "L1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;
@@ -109,7 +106,6 @@ ANNLayer "L1" = {
 };
 
 ANNLayer "L2" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -170,7 +166,6 @@ ANNLayer "L2" = {
 
 //layers connected using shared weights:
 ANNLayer "L5" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;
@@ -190,7 +185,6 @@ ANNLayer "L5" = {
 };
 
 ANNLayer "L6" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;
@@ -210,7 +204,6 @@ ANNLayer "L6" = {
 };
 
 ANNLayer "L7" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -230,7 +223,6 @@ ANNLayer "L7" = {
 };
 
 ANNLayer "L8" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;
@@ -250,7 +242,6 @@ ANNLayer "L8" = {
 };
 
 ANNLayer "L9" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 8;

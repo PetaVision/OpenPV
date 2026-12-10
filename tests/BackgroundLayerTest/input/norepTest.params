@@ -39,7 +39,6 @@ PvpLayer "input" = {
 };
 
 BackgroundLayer "background" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 5; //One more than input
@@ -76,7 +75,6 @@ PvpLayer "actual" = {
 };
 
 ComparisonLayer "compare" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 5;

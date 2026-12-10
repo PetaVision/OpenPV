@@ -16,7 +16,6 @@ HyPerCol "column" = {
 };
 
 ConstantLayer "input1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;
@@ -33,7 +32,6 @@ ConstantLayer "input1" = {
 };
 
 ConstantLayer "input2" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;
@@ -50,7 +48,6 @@ ConstantLayer "input2" = {
 };
 
 ANNLayer "outputRecv" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 192;
@@ -70,7 +67,6 @@ ANNLayer "outputRecv" = {
 };
 
 ANNLayer "outputRecvGpu" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 192;
@@ -90,7 +86,6 @@ ANNLayer "outputRecvGpu" = {
 };
 
 ANNLayer "outputTest" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 192;

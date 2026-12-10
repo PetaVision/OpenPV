@@ -18,7 +18,6 @@ HyPerCol "column" = {
 };
 
 PvpLayer "Input" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -39,7 +38,6 @@ PvpLayer "Input" = {
 };
 
 SegmentTestLayer "testLayer" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;

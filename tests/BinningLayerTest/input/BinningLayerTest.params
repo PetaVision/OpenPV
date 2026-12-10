@@ -55,7 +55,6 @@ PvpLayer "input" = {
 
 //Binning layer to test
 BinningLayer "binLayer" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 32; // 32 bins
@@ -73,7 +72,6 @@ BinningLayer "binLayer" = {
 
 //Binning layer to test
 BinningLayer "binLayerSigma" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 32; // 32 bins

@@ -75,7 +75,6 @@ PvpLayer "32x32Images" = {
 };
 
 ConstantLayer "Pre16x16Singleband" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -91,7 +90,6 @@ ConstantLayer "Pre16x16Singleband" = {
 };
 
 ConstantLayer "Pre16x16Multiband" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;
@@ -107,7 +105,6 @@ ConstantLayer "Pre16x16Multiband" = {
 };
 
 ANNLayer "Post8x8Singleband" = {
-    restart = 0;
     nxScale = 0.5;
     nyScale = 0.5;
     nf = 1;
@@ -126,7 +123,6 @@ ANNLayer "Post8x8Singleband" = {
 };
 
 ANNLayer "Post8x8Multiband" = {
-    restart = 0;
     nxScale = 0.5;
     nyScale = 0.5;
     nf = 4;
@@ -145,7 +141,6 @@ ANNLayer "Post8x8Multiband" = {
 };
 
 ANNLayer "Post16x16Singleband" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -164,7 +159,6 @@ ANNLayer "Post16x16Singleband" = {
 };
 
 ANNLayer "Post16x16Multiband" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -183,7 +177,6 @@ ANNLayer "Post16x16Multiband" = {
 };
 
 ANNLayer "Post32x32Singleband" = {
-    restart = 0;
     nxScale = 2;
     nyScale = 2;
     nf = 1;
@@ -202,7 +195,6 @@ ANNLayer "Post32x32Singleband" = {
 };
 
 ANNLayer "Post32x32Multiband" = {
-    restart = 0;
     nxScale = 2;
     nyScale = 2;
     nf = 4;

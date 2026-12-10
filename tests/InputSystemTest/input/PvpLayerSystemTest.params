@@ -49,7 +49,6 @@ HyPerCol "column" = {
 //
 
 PvpLayer "input" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     inputPath                        = "input/dot.pvp";
@@ -73,7 +72,6 @@ PvpLayer "input" = {
 };
 
 ANNLayer "ganglion" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;
@@ -95,7 +93,6 @@ ANNLayer "ganglion" = {
 };
 
 PvpLayer "correctoutput" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     inputPath                        = "input/out.pvp";
@@ -119,7 +116,6 @@ PvpLayer "correctoutput" = {
 };
 
 ANNLayer "comparison" = {
-    restart                          = false;
     nxScale                          = 1;
     nyScale                          = 1;
     nf                               = 1;

@@ -45,7 +45,6 @@ PvpLayer "Image" = {
 };
 
 HyPerLayer "Copy" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;
@@ -79,7 +78,6 @@ PvpLayer "RandomImage" = {
 };
 
 HyPerLayer "Comparison" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 3;

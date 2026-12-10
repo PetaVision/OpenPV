@@ -17,7 +17,6 @@ HyPerCol "column" = {
 };
 
 PvpLayer "Input" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -39,7 +38,6 @@ PvpLayer "Input" = {
 };
 
 SegmentLayer "segLayer" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -53,7 +51,6 @@ SegmentLayer "segLayer" = {
 };
 
 Segmentify "downsample" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 1;
@@ -70,7 +67,6 @@ Segmentify "downsample" = {
 };
 
 Segmentify "upsample" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;
@@ -87,7 +83,6 @@ Segmentify "upsample" = {
 };
 
 ANNLayer "outputTest" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 1;

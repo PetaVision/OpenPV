@@ -32,7 +32,6 @@ HyPerCol "column" = {
 //
 
 ConstantLayer "Retina" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1;
@@ -68,7 +67,6 @@ ConstantLayer "Retina" = {
 //};
 
 ANNLayer "L0" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -89,7 +87,6 @@ ANNLayer "L0" = {
 };
 
 ANNLayer "Lx1" = {
-    restart = 0;
     nxScale = 1;
     nyScale = 1;
     nf = 4;
@@ -110,7 +107,6 @@ ANNLayer "Lx1" = {
 };
 
 ANNLayer "Lx2" = {
-    restart = 0;
     nxScale = 2;
     nyScale = 2;
     nf = 8;
@@ -131,7 +127,6 @@ ANNLayer "Lx2" = {
 };
 
 ANNLayer "Lx4" = {
-    restart = 0;
     nxScale = 4;
     nyScale = 4;
     nf = 16;
@@ -153,7 +148,6 @@ ANNLayer "Lx4" = {
 };
 
 ANNLayer "Lx1_2" = {
-    restart = 0;
     nxScale = 0.5;
     nyScale = 0.5;
     nf = 2;
@@ -175,7 +169,6 @@ ANNLayer "Lx1_2" = {
 };
 
 ANNLayer "Lx1_4" = {
-    restart = 0;
     nxScale = 0.25;
     nyScale = 0.25;
     nf = 1;

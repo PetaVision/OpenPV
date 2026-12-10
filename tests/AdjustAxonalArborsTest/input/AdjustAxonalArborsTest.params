@@ -78,7 +78,6 @@ PvpLayer "Input" = {
 
 //an output layer
 ANNLayer "Output" = {
-    restart = 0;
     nxScale = 1; 
     nyScale = 1;
     nf = 1;

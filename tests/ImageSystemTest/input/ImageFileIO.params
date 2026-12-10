@@ -31,7 +31,6 @@ HyPerCol "column" = {
 
 // this is a input layer
 ImageTestLayer "input" = {
-    restart = 0;  // make only a certain layer restart
     nxScale = 1;  // this must be 2^n, n = ...,-2,-1,0,1,2,... 
     nyScale = 1;  // the scale is to decide how much area will be used as input. For example, nx * nxScale = 32. The size of input
     	      	  // cannot be larger than the input image size.

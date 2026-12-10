@@ -16,7 +16,6 @@ HyPerCol "column" = {
 };
 
 ConstantLayer "originput" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 1;
@@ -33,7 +32,6 @@ ConstantLayer "originput" = {
 };
 
 ANNLayer "inputPre" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 1;
@@ -56,7 +54,6 @@ ANNLayer "inputPre" = {
 };
 
 ANNLayer "inputPost" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 1;
@@ -79,7 +76,6 @@ ANNLayer "inputPost" = {
 };
 
 ANNLayer "inputKnown" = {
-    restart = 0;
     nxScale = .5;
     nyScale = .5;
     nf = 1;
@@ -102,7 +98,6 @@ ANNLayer "inputKnown" = {
 };
 
 ANNLayer "outputRecvPre" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
@@ -122,7 +117,6 @@ ANNLayer "outputRecvPre" = {
 };
 
 ANNLayer "outputRecvPost" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
@@ -142,7 +136,6 @@ ANNLayer "outputRecvPost" = {
 };
 
 ANNLayer "outputRecvKnown" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
@@ -162,7 +155,6 @@ ANNLayer "outputRecvKnown" = {
 };
 
 ANNLayer "outputTestPrePost" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
@@ -182,7 +174,6 @@ ANNLayer "outputTestPrePost" = {
 };
 
 ANNLayer "outputTestPreKnown" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
@@ -202,7 +193,6 @@ ANNLayer "outputTestPreKnown" = {
 };
 
 ANNLayer "outputTestPostKnown" = {
-    restart = 0;
     nxScale = .25;
     nyScale = .25;
     nf = 1;
