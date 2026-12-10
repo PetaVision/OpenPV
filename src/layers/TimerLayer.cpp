@@ -12,6 +12,7 @@ TimerLayer::~TimerLayer() {}
 
 void TimerLayer::initialize(const char *name, PVParams *params, Communicator const *comm) {
    HyPerLayer::initialize(name, params, comm);
+   mWriteInitializeFromCheckpointFlag = false;
 }
 
 void TimerLayer::fillComponentTable() {
@@ -27,6 +28,11 @@ void TimerLayer::initMessageActionMap() {
    ComponentBasedObject::initMessageActionMap();
    std::function<Response::Status(std::shared_ptr<BaseMessage const>)> action;
 
+   action = [this](std::shared_ptr<BaseMessage const> msgptr) {
+      auto castMessage = std::dynamic_pointer_cast<LayerWriteParamsMessage const>(msgptr);
+      return respondLayerWriteParams(castMessage);
+   };
+   mMessageActionMap.emplace("LayerWriteParams", action);
 
    action = [this](std::shared_ptr<BaseMessage const> msgptr) {
       auto castMessage = std::dynamic_pointer_cast<LayerUpdateStateMessage const>(msgptr);
