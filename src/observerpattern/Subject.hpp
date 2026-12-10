@@ -48,7 +48,7 @@ class Subject {
    void initializeTable(char const *tableDescription);
 
    /**
-    * The virtual method for populating the ObserverTable data member, called by initialize().
+    * The virtual method for populating the ObserverTable data member, called by initializeTable().
     */
    virtual void fillComponentTable() {}
 

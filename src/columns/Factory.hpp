@@ -114,8 +114,7 @@ class Factory {
   private:
    /**
     * The constructor for Factory.  It initializes the list of known keywords to
-    * the core PetaVision
-    * keywords.
+    * the core PetaVision keywords.
     */
    Factory();
 

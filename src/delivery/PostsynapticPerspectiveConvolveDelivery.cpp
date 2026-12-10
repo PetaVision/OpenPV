@@ -5,6 +5,8 @@
  *      Author: Pete Schultz
  */
 
+#include <vector>
+
 #include "PostsynapticPerspectiveConvolveDelivery.hpp"
 #include "structures/Weights.hpp"
 
@@ -61,6 +63,11 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
    }
    pvAssert(destBuffer);
 
+   float const *preActivityPtr = nullptr;
+   std::vector<float> preActivityVector;
+   // If the pre-layer is dense, preActivityPtr will be set to the pre-layer data
+   // If the pre-layer is sparse, convert the data to dense format in preActivityVector and use that
+
    int numAxonalArbors = mArborList->getNumAxonalArbors();
    for (int arbor = 0; arbor < numAxonalArbors; arbor++) {
       int delay                = mArborList->getDelay(arbor);
@@ -96,12 +103,29 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
       int numPerStride      = postWeights->getPatchSizeX() * postWeights->getPatchSizeF();
       int neuronIndexStride = targetNf < 4 ? 1 : targetNf / 4;
 
+      if (activityCube.isSparse) {
+         preActivityVector.resize(activityCube.numItems);
+         preActivityPtr = preActivityVector.data();
+      }
       for (int b = 0; b < nbatch; b++) {
          int sourceNxExt       = sourceNx + sourceHalo->rt + sourceHalo->lt;
          int sourceNyExt       = sourceNy + sourceHalo->dn + sourceHalo->up;
          int sourceNumExtended = sourceNxExt * sourceNyExt * sourceNf;
 
-         float const *activityBatch = activityCube.data[b];
+         if (activityCube.isSparse) {
+            SparseList<float> const *sparseList = activityCube.activeIndices[b];
+            std::size_t numEntries              = sparseList->getNumEntries();
+            for (long n = 0L; n < activityCube.numItems; ++n) {
+               preActivityVector[n] = 0.0f; 
+            }
+            for (std::size_t n = 0UL; n < numEntries; ++n) {
+               SparseEntry<float> const &entry = sparseList->getContents()[n];
+               preActivityVector[entry.index] = entry.value;
+            }
+         }
+         else {
+            preActivityPtr = activityCube.data[b];
+         }
          float *gSynPatchHeadBatch  = &gSynPatchHead[b * numPostRestricted];
 
          // Iterate over each line in the y axis, the goal is to keep weights in the cache
@@ -125,7 +149,7 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
                         targetHalo->dn,
                         targetHalo->up);
                   long startSourceExt = postWeights->getGeometry()->getUnshrunkenStart(idxExtended);
-                  float const *a      = &activityBatch[startSourceExt + ky * sy];
+                  float const *a      = &preActivityPtr[startSourceExt + ky * sy];
 
                   long kTargetExt = kIndexExtended(
                         idx,
