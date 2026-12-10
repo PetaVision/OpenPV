@@ -101,9 +101,9 @@ void Publisher::updateActiveIndices(int delay) {
    }
    if (mStore->isSparse()) {
       for (int b = 0; b < mStore->getNumBuffers(); b++) {
-          Buffer<float> const &dense = mDenseBuffer[b];
-          SparseList<float> &sparse = recvActiveIndicesBuffer(b, delay);
-          sparse.fromBuffer(dense, 0.0f);
+         Buffer<float> const &dense = mDenseBuffer[b];
+         SparseList<float> &sparse = recvActiveIndicesBuffer(b, delay);
+         sparse.fromBuffer(dense, 0.0f);
       }
    }
 }
@@ -136,7 +136,7 @@ int Publisher::publish(double lastUpdateTime) {
       pvAssert(nbatch == static_cast<int>(mABufferCube.data.size()));
       for (int b = 0; b < nbatch; ++b) {
          float const *src = mABufferCube.data[b];
-         float *dest      = recvBuffer(b).data();
+         float *dest      = recvBuffer(b);
          std::copy(src, &src[mABufferCube.numItems], dest);
       }
    }
@@ -162,9 +162,9 @@ void Publisher::copyForward(double lastUpdateTime) {
       }
       else {
          for (int b = 0; b < nbatch; ++b) {
-            std::vector<float> &dest = recvBuffer(b);
-            std::vector<float> const &src = recvBuffer(b, 1 /*delay*/);
-            std::copy(src.begin(), src.end(), dest.begin());
+            float *dest = recvBuffer(b);
+            float const *src = recvBuffer(b, 1 /*delay*/);
+            std::copy(src, &src[mABufferCube.numItems], dest);
          }
       }
       mStore->setLastUpdateTime(lastUpdateTime);
@@ -202,7 +202,7 @@ int Publisher::exchangeBorders(int delay) {
          data = mDenseBuffer[b].asVector().data();
       }
       else {
-         data = recvBuffer(b, delay).data();
+         data = recvBuffer(b, delay);
       }
       std::vector<MPI_Request> batchElementMPIRequest{};
       mBorderExchanger->exchange(data, batchElementMPIRequest);

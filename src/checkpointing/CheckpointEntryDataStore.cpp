@@ -21,7 +21,7 @@ int CheckpointEntryDataStore::getNumIndices() const {
 }
 
 float *CheckpointEntryDataStore::calcBatchElementStart(int batchElement, int index) const {
-   return getDataStore()->getBuffer(batchElement, index).data();
+   return getDataStore()->getBuffer(batchElement, index);
 }
 
 void CheckpointEntryDataStore::writeSparseBroadcast(

@@ -27,11 +27,11 @@ class DataStore {
 
    // Level (delay) spins slower than bufferId (batch element)
 
-   std::vector<float> &getBuffer(int bufferId, int level) {
-      return mBuffer->getBuffer(level, bufferId);
+   float *getBuffer(int bufferId, int level) {
+      return &mBuffer->getBuffer(level, bufferId * mNumItems);
    }
 
-   std::vector<float> &getBuffer(int bufferId) { return mBuffer->getBuffer(bufferId); }
+   float *getBuffer(int bufferId) { return &mBuffer->getBuffer(bufferId * mNumItems); }
 
    double getLastUpdateTime(int level) const {
       return mLastUpdateTimes->getBuffer(level, 0);
@@ -79,7 +79,7 @@ class DataStore {
    long mNumItems;
    bool mSparseFlag;
 
-   std::shared_ptr<RingBuffer<std::vector<float>>> mBuffer       = nullptr;
+   std::shared_ptr<RingBuffer<float>> mBuffer                    = nullptr;
    std::shared_ptr<RingBuffer<double>> mLastUpdateTimes          = nullptr;
    std::shared_ptr<RingBuffer<SparseList<float>>> mActiveIndices = nullptr;
 };

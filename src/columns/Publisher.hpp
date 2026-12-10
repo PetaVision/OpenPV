@@ -71,9 +71,8 @@ class Publisher {
   private:
    int exchangeBorders(int delay);
 
-   std::vector<float> &recvBuffer(int bufferId) { return mStore->getBuffer(bufferId); }
-   std::vector<float> &recvBuffer(int bufferId, int delay) {
-      return mStore->getBuffer(bufferId, delay); }
+   float *recvBuffer(int bufferId) { return mStore->getBuffer(bufferId); }
+   float *recvBuffer(int bufferId, int delay) { return mStore->getBuffer(bufferId, delay); }
 
    SparseList<float> &recvActiveIndicesBuffer(int bufferId) {
       return mStore->getActiveIndices(bufferId);

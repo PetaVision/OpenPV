@@ -33,8 +33,7 @@ DataStore::DataStore(
             numLevels, numBuffers, SparseList<float>(width, height, features));
    }
    else {
-      mBuffer = std::make_shared<RingBuffer<std::vector<float>>>(
-            numLevels, numBuffers, std::vector<float>(mNumItems));
+      mBuffer = std::make_shared<RingBuffer<float>>(numLevels, numBuffers * mNumItems);
    }
 }
 
@@ -67,7 +66,7 @@ PVLayerCube DataStore::createCube(PVLayerLoc const &loc, int delay) {
    }
    else {
       for (int b = 0; b < mNumBuffers; ++b) {
-         cube.data[b] = getBuffer(b, delay).data();
+         cube.data[b] = getBuffer(b, delay);
       }
    }
    return cube;
