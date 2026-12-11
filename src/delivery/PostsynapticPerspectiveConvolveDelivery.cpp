@@ -105,13 +105,8 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
 
       if (activityCube.isSparse) {
          preActivityVector.resize(activityCube.numItems);
-         preActivityPtr = preActivityVector.data();
       }
       for (int b = 0; b < nbatch; b++) {
-         int sourceNxExt       = sourceNx + sourceHalo->rt + sourceHalo->lt;
-         int sourceNyExt       = sourceNy + sourceHalo->dn + sourceHalo->up;
-         int sourceNumExtended = sourceNxExt * sourceNyExt * sourceNf;
-
          if (activityCube.isSparse) {
             SparseList<float> const *sparseList = activityCube.activeIndices[b];
             std::size_t numEntries              = sparseList->getNumEntries();
@@ -122,6 +117,7 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
                SparseEntry<float> const &entry = sparseList->getContents()[n];
                preActivityVector[entry.index] = entry.value;
             }
+            preActivityPtr = preActivityVector.data();
          }
          else {
             preActivityPtr = activityCube.data[b];

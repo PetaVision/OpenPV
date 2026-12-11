@@ -244,9 +244,14 @@ void PostsynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
    }
    pvAssert(mRecvKernel);
 
+   float const *h_preDataStore = nullptr;
+   std::vector<float> h_preDataStoreVector;
+   // If the pre-layer is dense, h_preDataStore will be set to the pre-layer data
+   // If the pre-layer is sparse, convert the data to dense format in h_preDataStoreVector and use
+   // set h_preDataStore to that vector's data
+
    int numAxonalArbors = mArborList->getNumAxonalArbors();
    for (int arbor = 0; arbor < numAxonalArbors; arbor++) {
-
       mRecvKernel->set_dt_factor(mDeltaTimeFactor);
       // Only copy pre activity to GPU if it's updated on the CPU since last GPU update.
       if (mPreData->getUpdatedCudaDataStoreFlag()) {
@@ -255,8 +260,26 @@ void PostsynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
          long numItems                        = activityCube.numItems;
          int nbatch                           = activityCube.loc.nbatch;
          PVCuda::CudaBuffer *cudaPreDataStore = mPreData->getCudaDataStore();
+
+         if (activityCube.isSparse) {
+            h_preDataStoreVector.resize(numItems);
+         }
          for (int b = 0; b < nbatch; ++b) {
-            float const *h_preDataStore = activityCube.data[b];
+            if (activityCube.isSparse) {
+               SparseList<float> const *sparseList = activityCube.activeIndices[b];
+               std::size_t numEntries              = sparseList->getNumEntries();
+               for (long n = 0L; n < numItems; ++n) {
+                  h_preDataStoreVector[n] = 0.0f; 
+               }
+               for (std::size_t n = 0UL; n < numEntries; ++n) {
+                  SparseEntry<float> const &entry = sparseList->getContents()[n];
+                  h_preDataStoreVector[entry.index] = entry.value;
+               }
+               h_preDataStore = h_preDataStoreVector.data();
+            }
+            else {
+               h_preDataStore = activityCube.data[b];
+            }
             cudaPreDataStore->copyToDevice(h_preDataStore, numItems, b * numItems);
          }
          pvAssert(cudaPreDataStore);
