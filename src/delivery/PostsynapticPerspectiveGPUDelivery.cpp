@@ -222,7 +222,6 @@ void PostsynapticPerspectiveGPUDelivery::initializeRecvKernelArgs() {
          sy,
          syp,
          numPerStride,
-         mDeltaTimeFactor,
          postWeights->getSharedWeightsFlag(),
 
          mDevicePostToPreActivity,
@@ -247,7 +246,6 @@ void PostsynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
    int numAxonalArbors = mArborList->getNumAxonalArbors();
    for (int arbor = 0; arbor < numAxonalArbors; arbor++) {
 
-      mRecvKernel->set_dt_factor(mDeltaTimeFactor);
       // Only copy pre activity to GPU if it's updated on the CPU since last GPU update.
       if (mPreData->getUpdatedCudaDatastoreFlag()) {
          int delay                            = mArborList->getDelay(arbor);
@@ -342,7 +340,7 @@ void PostsynapticPerspectiveGPUDelivery::deliverUnitInput(
                   for (int k = 0; k < numPerStride; ++k) {
                      dv += weightValues[k];
                   }
-                  *recvLocation += mDeltaTimeFactor * dv;
+                  *recvLocation += dv;
                }
             }
          }

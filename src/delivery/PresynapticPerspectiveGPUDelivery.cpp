@@ -180,7 +180,6 @@ void PresynapticPerspectiveGPUDelivery::initializeRecvKernelArgs() {
 
          sy,
          syw,
-         mDeltaTimeFactor,
          preWeights->getSharedWeightsFlag(),
          mChannelCode,
          mDevicePatches,
@@ -211,8 +210,6 @@ void PresynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
    for (int arbor = 0; arbor < numAxonalArbors; arbor++) {
       int delay                = mArborList->getDelay(arbor);
       PVLayerCube activityCube = mPreData->getPublisher()->createCube(delay);
-
-      mRecvKernel->set_dt_factor(mDeltaTimeFactor);
 
       PVLayerLoc const *preLoc = &activityCube.loc;
       // If the connection uses gpu to receive, update all buffers
@@ -322,7 +319,7 @@ void PresynapticPerspectiveGPUDelivery::deliverUnitInput(float *recvBuffer) {
                float *v                  = postPatchStart + y * sy;
                float const *weightValues = weightDataStart + y * syw;
                for (int k = 0; k < nk; k++) {
-                  v[k] += mDeltaTimeFactor * weightValues[k];
+                  v[k] += weightValues[k];
                }
             }
          }

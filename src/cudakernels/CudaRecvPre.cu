@@ -39,7 +39,7 @@ __global__ void HyPerLayer_recv_pre(recv_pre_params params, int batchIdx) {
    }
    else {
       kPreExt = neuronIndex;
-      a       = params.preData[kPreExt + preBatchOffset] * params.dt_factor;
+      a       = params.preData[kPreExt + preBatchOffset];
    }
 
    if (a == 0) {
@@ -81,7 +81,7 @@ __global__ void HyPerLayer_recv_pre(recv_pre_params params, int batchIdx) {
    float weightVal = params.weights[wIdx + ky * params.syw + k];
 
    // Multiply values
-   float outVal = a * weightVal * params.dt_factor;
+   float outVal = a * weightVal;
 
    // Atomic add into postGSyn
    atomicAdd(gSynPtr, outVal);

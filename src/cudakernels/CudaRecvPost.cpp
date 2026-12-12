@@ -79,7 +79,6 @@ void CudaRecvPost::setArgs(
       const int sy,
       const int syp,
       const int numPerStride,
-      const float dt_factor,
       const int sharedWeights,
 
       /* long* */ CudaBuffer *startSourceExtBuf,
@@ -120,7 +119,6 @@ void CudaRecvPost::setArgs(
    mParams.sy            = sy;
    mParams.syp           = syp;
    mParams.numPerStride  = numPerStride;
-   mParams.dt_factor     = dt_factor;
    mParams.sharedWeights = sharedWeights;
 
    mParams.startSourceExtBuf = (long *)startSourceExtBuf->getPointer();

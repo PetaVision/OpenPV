@@ -143,7 +143,7 @@ void PostsynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
                   for (int k = 0; k < numPerStride; ++k) {
                      dv += a[k] * weightValues[k];
                   }
-                  *gSyn += mDeltaTimeFactor * dv;
+                  *gSyn += dv;
                }
             }
          }
@@ -207,7 +207,7 @@ void PostsynapticPerspectiveConvolveDelivery::deliverUnitInput(
                   for (int k = 0; k < numPerStride; ++k) {
                      dv += weightValues[k];
                   }
-                  *recvLocation += mDeltaTimeFactor * dv;
+                  *recvLocation += dv;
                }
             }
          }

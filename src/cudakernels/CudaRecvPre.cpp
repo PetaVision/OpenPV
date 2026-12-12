@@ -20,7 +20,6 @@ void CudaRecvPre::setArgs(
 
       int sy,
       int syw,
-      float dt_factor,
       int sharedWeights,
       int channelCode,
 
@@ -45,7 +44,6 @@ void CudaRecvPre::setArgs(
 
     mParams.sy            = sy;
     mParams.syw           = syw;
-    mParams.dt_factor     = dt_factor;
     mParams.sharedWeights = sharedWeights;
     mParams.channelCode   = channelCode;
 

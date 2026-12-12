@@ -130,7 +130,6 @@ void PresynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
                   if (a == 0.0f) {
                      continue;
                   }
-                  a *= mDeltaTimeFactor;
 
                   float *gSynPatchHead = setWorkingGSynBuffer(gSynPatchHeadBatch);
 
@@ -169,7 +168,6 @@ void PresynapticPerspectiveConvolveDelivery::deliver(float *destBuffer) {
                   if (a == 0.0f) {
                      continue;
                   }
-                  a *= mDeltaTimeFactor;
 
                   float *gSynPatchHead = setWorkingGSynBuffer(gSynPatchHeadBatch);
 
@@ -245,7 +243,7 @@ void PresynapticPerspectiveConvolveDelivery::deliverUnitInput(float *recvBuffer)
                float *v                  = &postPatchStart[y * sy];
                float const *weightValues = &weightDataStart[y * syw];
                for (int k = 0; k < nk; k++) {
-                  v[k] += mDeltaTimeFactor * weightValues[k];
+                  v[k] += weightValues[k];
                }
             }
          }

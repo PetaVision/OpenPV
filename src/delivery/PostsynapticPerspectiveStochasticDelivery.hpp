@@ -59,7 +59,8 @@ class PostsynapticPerspectiveStochasticDelivery : public HyPerDelivery {
 
    // Data members
   protected:
-   Random *mRandState = nullptr;
+   float mDeltaTimeFactor = 1.0f;
+   Random *mRandState     = nullptr;
 
 }; // end class PostsynapticPerspectiveStochasticDelivery
 

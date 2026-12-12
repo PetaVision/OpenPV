@@ -61,12 +61,6 @@ HyPerDelivery::communicateInitInfo(std::shared_ptr<CommunicateInitInfoMessage co
    return Response::SUCCESS;
 }
 
-double HyPerDelivery::convertToRateDeltaTimeFactor(double timeConstantTau, double deltaTime) const {
-   return std::exp(deltaTime / timeConstantTau) - 1.0;
-   // the above factor was chosen so that for a constant input of G_SYN to an excitatory
-   // conductance G_EXC, then G_EXC -> G_SYN as t -> inf
-}
-
 bool HyPerDelivery::isAllInputReady() const {
    bool isReady = true;
    if (getChannelCode() != CHANNEL_NOUPDATE) {

@@ -27,7 +27,6 @@ struct recv_pre_params {
 
    int sy;
    int syw;
-   float dt_factor;
    int sharedWeights;
    int channelCode;
 
@@ -60,7 +59,6 @@ class CudaRecvPre : public CudaKernel {
 
          int sy,
          int syw,
-         float dt_factor,
          int sharedWeights,
          int channelCode,
 
@@ -75,8 +73,6 @@ class CudaRecvPre : public CudaKernel {
          bool isSparse,
          /* unsigned long * */ CudaBuffer *numActive,
          /* unsigned int* */ CudaBuffer *activeIndices);
-
-   void set_dt_factor(float new_dt_factor) { mParams.dt_factor = new_dt_factor; }
 
   protected:
    // This is the function that should be overwritten in child classes
