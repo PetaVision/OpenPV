@@ -246,7 +246,7 @@ void PresynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
                std::vector<SparseEntry<float>> const &h_sparseData =
                      h_ActiveIndices->getContents();
                std::size_t numBytes = numActive * sizeof(SparseEntry<float>);
-               d_activeIndices->copyToDevice(h_ActiveIndices, numBytes, numActiveOffset);
+               d_activeIndices->copyToDevice(h_sparseData.data(), numBytes, numActiveOffset);
                numActiveOffset += numBytes;
             }
          }
