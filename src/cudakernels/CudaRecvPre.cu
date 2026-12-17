@@ -42,8 +42,7 @@ __global__ void HyPerLayer_recv_pre(recvPreParams params, int batchIdx) {
    }
    else {
       kPreExt            = neuronIndex;
-      int preBatchOffset = batchIdx * params.numPreExt;
-      a                  = params.preData[preBatchOffset + kPreExt] * params.dt_factor; // Bug? dt_factor also applied later
+      a                  = params.preData[batchIdx * params.numPreExt + kPreExt];
    }
 
    if (a == 0) {
@@ -85,7 +84,7 @@ __global__ void HyPerLayer_recv_pre(recvPreParams params, int batchIdx) {
    float weightVal = params.weights[wIdx + ky * params.syw + k];
 
    // Multiply values
-   float outVal = a * weightVal * params.dt_factor;
+   float outVal = a * weightVal;
 
    // Atomic add into postGSyn
    atomicAdd(gSynPtr, outVal);

@@ -102,16 +102,16 @@ void Image::convertToGray(bool alphaChannelFlag) {
       // We're currently RGB or RGBA and need to be Grayscale or Grayscale + Alpha
       // RGB weights from <https://en.wikipedia.org/wiki/Grayscale>, citing Pratt, Digital Image
       // Processing
-      const float rgbWeights[3] = {mRToGray, mGToGray, mBToGray}; //{0.30f, 0.59f, 0.11f};
+      double const rgbWeights[3] = {mRToGray, mGToGray, mBToGray}; //{0.30, 0.59, 0.11};
       Buffer<float> grayScale(getWidth(), getHeight(), alphaChannelFlag ? 2 : 1);
 
       for (int y = 0; y < getHeight(); ++y) {
          for (int x = 0; x < getWidth(); ++x) {
-            float sum = 0.0f;
+            double sum = 0.0;
             for (int f = 0; f < 3; ++f) {
-               sum += at(x, y, f) * rgbWeights[f];
+               sum += static_cast<double>(at(x, y, f)) * static_cast<double>(rgbWeights[f]);
             }
-            grayScale.set(x, y, 0, sum);
+            grayScale.set(x, y, 0, static_cast<float>(sum));
             if (alphaChannelFlag) {
                if (getFeatures() > 3) {
                   grayScale.set(x, y, 1, at(x, y, 3));

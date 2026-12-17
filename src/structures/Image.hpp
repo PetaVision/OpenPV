@@ -31,9 +31,9 @@ class Image : public Buffer<float> {
          int framenumber = 0,
          BufferUtils::SparseFileTable *sparseFileTable = nullptr);
    void write(std::string const &filename);
-   static constexpr const float mRToGray = 0.30f;
-   static constexpr const float mGToGray = 0.59f;
-   static constexpr const float mBToGray = 0.11f;
+   static constexpr double const mRToGray = 0.30;
+   static constexpr double const mGToGray = 0.59;
+   static constexpr double const mBToGray = 0.11;
 
   protected:
    void readPVP(std::string const &filename, int framenumber);

@@ -43,7 +43,6 @@ struct recv_post_params {
    int sy;
    int syp;
    int numPerStride;
-   float dt_factor;
    int sharedWeights;
 
    long *startSourceExtBuf;
@@ -113,7 +112,6 @@ class CudaRecvPost : public CudaKernel {
          const int sy,
          const int syp,
          const int numPerStride,
-         const float dt_factor,
          const int sharedWeights,
 
          /* long* */ CudaBuffer *startSourceExtBuf,
@@ -132,8 +130,6 @@ class CudaRecvPost : public CudaKernel {
    void permuteGSynPVToCudnn(int channel);
    void permuteGSynCudnnToPV(int channel);
 #endif
-
-   void set_dt_factor(float new_dt_factor) { mParams.dt_factor = new_dt_factor; }
 
   protected:
    // This is the function that should be overwritten in child classes

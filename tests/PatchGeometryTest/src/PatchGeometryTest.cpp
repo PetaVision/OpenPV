@@ -23,6 +23,7 @@ void testOneToOneRestricted() {
    preLoc.nx       = 16;
    preLoc.ny       = 16;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = 0;
    preLoc.halo.rt  = 0;
    preLoc.halo.dn  = 0;
@@ -30,6 +31,7 @@ void testOneToOneRestricted() {
    postLoc.nx      = 16;
    postLoc.ny      = 16;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = 0;
    postLoc.halo.rt = 0;
    postLoc.halo.dn = 0;
@@ -91,6 +93,7 @@ void testOneToOneExtended() {
    preLoc.nx       = 16;
    preLoc.ny       = 16;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = marginWidth;
    preLoc.halo.rt  = marginWidth;
    preLoc.halo.dn  = marginWidth;
@@ -98,6 +101,7 @@ void testOneToOneExtended() {
    postLoc.nx      = 16;
    postLoc.ny      = 16;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = marginWidth;
    postLoc.halo.rt = marginWidth;
    postLoc.halo.dn = marginWidth;
@@ -188,6 +192,7 @@ void testOneToManyRestricted() {
    preLoc.nx       = 4;
    preLoc.ny       = 4;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = 0;
    preLoc.halo.rt  = 0;
    preLoc.halo.dn  = 0;
@@ -195,6 +200,7 @@ void testOneToManyRestricted() {
    postLoc.nx      = 16;
    postLoc.ny      = 16;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = 0;
    postLoc.halo.rt = 0;
    postLoc.halo.dn = 0;
@@ -261,6 +267,7 @@ void testOneToManyExtended() {
    preLoc.nx       = 4;
    preLoc.ny       = 4;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = preMargin;
    preLoc.halo.rt  = preMargin;
    preLoc.halo.dn  = preMargin;
@@ -268,6 +275,7 @@ void testOneToManyExtended() {
    postLoc.nx      = preLoc.nx * tstride;
    postLoc.ny      = preLoc.ny * tstride;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = postMargin;
    postLoc.halo.rt = postMargin;
    postLoc.halo.dn = postMargin;
@@ -363,6 +371,7 @@ void testManyToOneRestricted() {
    preLoc.nx       = 16;
    preLoc.ny       = 16;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = 0;
    preLoc.halo.rt  = 0;
    preLoc.halo.dn  = 0;
@@ -370,6 +379,7 @@ void testManyToOneRestricted() {
    postLoc.nx      = 4;
    postLoc.ny      = 4;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = 0;
    postLoc.halo.rt = 0;
    postLoc.halo.dn = 0;
@@ -440,6 +450,7 @@ void testManyToOneExtended() {
    preLoc.nx       = 4 * stride;
    preLoc.ny       = 4 * stride;
    preLoc.nf       = 3;
+   preLoc.bcast    = 0;
    preLoc.halo.lt  = preMargin;
    preLoc.halo.rt  = preMargin;
    preLoc.halo.dn  = preMargin;
@@ -447,6 +458,7 @@ void testManyToOneExtended() {
    postLoc.nx      = 4;
    postLoc.ny      = 4;
    postLoc.nf      = 10;
+   postLoc.bcast   = 0;
    postLoc.halo.lt = postMargin;
    postLoc.halo.rt = postMargin;
    postLoc.halo.dn = postMargin;

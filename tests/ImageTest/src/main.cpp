@@ -3,6 +3,10 @@
 
 using PV::Image;
 
+float const gRToGray = static_cast<float>(Image::mRToGray);
+float const gGToGray = static_cast<float>(Image::mGToGray);
+float const gBToGray = static_cast<float>(Image::mBToGray);
+
 // Image::Image(filename.png24)
 void testPng24Load() {
 
@@ -223,21 +227,21 @@ void testConvertToGray() {
             img.getFeatures());
 
       FatalIf(
-            img.getPixelR(0, 0) != Image::mRToGray,
+            img.getPixelR(0, 0) != gRToGray,
             "Failed (Top Left). Expected %f, found %f.\n",
-            (double)Image::mRToGray,
+            (double)gRToGray,
             (double)img.getPixelR(0, 0));
 
       FatalIf(
-            img.getPixelR(1, 0) != Image::mGToGray,
+            img.getPixelR(1, 0) != gGToGray,
             "Failed (Top Right). Expected %f, found %f.\n",
-            (double)Image::mGToGray,
+            (double)gGToGray,
             (double)img.getPixelR(1, 0));
 
       FatalIf(
-            img.getPixelR(0, 1) != Image::mBToGray,
+            img.getPixelR(0, 1) != gBToGray,
             "Failed (Bottom Left). Expected %f, found %f.\n",
-            (double)Image::mBToGray,
+            (double)gBToGray,
             (double)img.getPixelR(0, 1));
 
       FatalIf(
@@ -256,21 +260,21 @@ void testConvertToGray() {
             img.getFeatures());
 
       FatalIf(
-            img.getPixelR(0, 0) != Image::mRToGray,
+            img.getPixelR(0, 0) != gRToGray,
             "Failed (Top Left). Expected %f, found %f.\n",
-            (double)Image::mRToGray,
+            (double)gRToGray,
             (double)img.getPixelR(0, 0));
 
       FatalIf(
-            img.getPixelR(1, 0) != Image::mGToGray,
+            img.getPixelR(1, 0) != gGToGray,
             "Failed (Top Right). Expected %f, found %f.\n",
-            (double)Image::mGToGray,
+            (double)gGToGray,
             (double)img.getPixelR(1, 0));
 
       FatalIf(
-            img.getPixelR(0, 1) != Image::mBToGray,
+            img.getPixelR(0, 1) != gBToGray,
             "Failed (Bottom Left). Expected %f, found %f.\n",
-            (double)Image::mBToGray,
+            (double)gBToGray,
             (double)img.getPixelR(0, 1));
 
       FatalIf(
@@ -293,21 +297,21 @@ void testConvertToColor() {
             img.getFeatures());
 
       FatalIf(
-            img.getPixelR(0, 0) != Image::mRToGray,
+            img.getPixelR(0, 0) != gRToGray,
             "Failed (Top Left). Expected R = %f, found %f.\n",
-            (double)Image::mRToGray,
+            (double)gRToGray,
             (double)img.getPixelR(0, 0));
 
       FatalIf(
-            img.getPixelG(1, 0) != Image::mGToGray,
+            img.getPixelG(1, 0) != gGToGray,
             "Failed (Top Right). Expected G = %f, found %f.\n",
-            (double)Image::mGToGray,
+            (double)gGToGray,
             (double)img.getPixelG(1, 0));
 
       FatalIf(
-            img.getPixelB(0, 1) != Image::mBToGray,
+            img.getPixelB(0, 1) != gBToGray,
             "Failed (Bottom Left). Expected B = %f, found %f.\n",
-            (double)Image::mBToGray,
+            (double)gBToGray,
             (double)img.getPixelB(0, 1));
 
       FatalIf(
@@ -329,21 +333,21 @@ void testConvertToColor() {
             img.getFeatures());
 
       FatalIf(
-            img.getPixelR(0, 0) != Image::mRToGray,
+            img.getPixelR(0, 0) != gRToGray,
             "Failed (Top Left). Expected %f, found %f.\n",
-            (double)Image::mRToGray,
+            (double)gRToGray,
             (double)img.getPixelR(0, 0));
 
       FatalIf(
-            img.getPixelG(1, 0) != Image::mGToGray,
+            img.getPixelG(1, 0) != gGToGray,
             "Failed (Top Right). Expected %f, found %f.\n",
-            (double)Image::mGToGray,
+            (double)gGToGray,
             (double)img.getPixelG(1, 0));
 
       FatalIf(
-            img.getPixelB(0, 1) != Image::mBToGray,
+            img.getPixelB(0, 1) != gBToGray,
             "Failed (Bottom Left). Expected %f, found %f.\n",
-            (double)Image::mBToGray,
+            (double)gBToGray,
             (double)img.getPixelB(0, 1));
 
       FatalIf(

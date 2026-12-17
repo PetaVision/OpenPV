@@ -49,11 +49,8 @@ class HyPerDelivery : public BaseDelivery {
    virtual Response::Status
    communicateInitInfo(std::shared_ptr<CommunicateInitInfoMessage const> message) override;
 
-   double convertToRateDeltaTimeFactor(double timeConstantTau, double deltaTime) const;
-
    // Data members
   protected:
-   float mDeltaTimeFactor    = 1.0f;
    WeightsPair *mWeightsPair = nullptr;
    ArborList *mArborList     = nullptr;
 
