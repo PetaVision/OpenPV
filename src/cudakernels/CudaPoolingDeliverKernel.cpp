@@ -111,7 +111,9 @@ void CudaPoolingDeliverKernel::setArgs(
    float *gSynHead = (float *)gSynBuffer->getPointer();
    mGSyn           = &gSynHead[channel * numGSynNeuronsAcrossBatch];
 
-   mCudnnGSyn = mDevice->createBuffer(numGSynNeuronsAcrossBatch, &str);
+   std::size_t numGSynBytesAcrossBatch =
+           static_cast<std::size_t>(numGSynNeuronsAcrossBatch) * sizeof(float);
+   mCudnnGSyn = mDevice->createBuffer(numGSynBytesAcrossBatch, &str);
 }
 
 int CudaPoolingDeliverKernel::calcBorderExcess(
