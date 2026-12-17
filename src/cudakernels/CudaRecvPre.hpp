@@ -16,7 +16,7 @@
 namespace PVCuda {
 
 // Parameter structure
-struct recv_pre_params {
+struct recvPreParams {
    int nbatch;
    long numPreExt;
    long numPostRes;
@@ -34,14 +34,14 @@ struct recv_pre_params {
    PV::Patch *patches;
    size_t *gSynPatchStart;
 
-   float *preData;
    float *weights;
    float *postGSyn;
    int *patch2datalookuptable;
 
    bool isSparse;
+   float *preData;
    long *numActive;
-   PV::SparseEntry<float> *activeIndices;
+   PV::SparseEntry<float> *activeEntries;
 };
 
 class CudaRecvPre : public CudaKernel {
@@ -67,14 +67,14 @@ class CudaRecvPre : public CudaKernel {
          /* Patch* */ CudaBuffer *patches,
          /* size_t* */ CudaBuffer *gSynPatchStart,
 
-         /* float* */ CudaBuffer *preData,
          /* float* */ CudaBuffer *weights,
          /* float* */ CudaBuffer *postGSyn,
          /* int* */ CudaBuffer *patch2datalookuptable,
 
          bool isSparse,
-         /* unsigned long * */ CudaBuffer *numActive,
-         /* unsigned int* */ CudaBuffer *activeIndices);
+         /* float* */ CudaBuffer *preData,
+         /* long* */ CudaBuffer *numActive,
+         /* SparseEntry<float>* */ CudaBuffer *activeEntries);
 
    void set_dt_factor(float new_dt_factor) { mParams.dt_factor = new_dt_factor; }
 
@@ -86,7 +86,7 @@ class CudaRecvPre : public CudaKernel {
    void checkSharedMemSize(size_t sharedSize);
 
   private:
-   recv_pre_params mParams;
+   recvPreParams mParams;
 }; // end class CudaRecvPre
 
 } // end namespace PVCuda

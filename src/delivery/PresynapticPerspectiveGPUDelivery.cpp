@@ -127,12 +127,10 @@ void PresynapticPerspectiveGPUDelivery::initializeRecvKernelArgs() {
    const PVLayerLoc *preLoc  = mPreData->getLayerLoc();
    const PVLayerLoc *postLoc = mPostGSyn->getLayerLoc();
 
-   PVCuda::CudaBuffer *d_PreData           = mPreData->getCudaDataStore();
    PVCuda::CudaBuffer *d_PostGSyn          = mPostGSyn->getCudaBuffer();
    PVCuda::CudaBuffer *d_PatchToDataLookup = preWeights->getDevicePatchToDataLookup();
    PVCuda::CudaBuffer *d_WData             = preWeights->getDeviceData();
 
-   pvAssert(d_PreData);
    pvAssert(d_PostGSyn);
    pvAssert(d_PatchToDataLookup);
    pvAssert(d_WData);
@@ -161,13 +159,18 @@ void PresynapticPerspectiveGPUDelivery::initializeRecvKernelArgs() {
 
    int nbatch = postLoc->nbatch;
 
-   PVCuda::CudaBuffer *d_activeIndices = NULL;
-   PVCuda::CudaBuffer *d_numActive     = NULL;
+   PVCuda::CudaBuffer *d_PreData       = nullptr;
+   PVCuda::CudaBuffer *d_activeIndices = nullptr;
+   PVCuda::CudaBuffer *d_numActive     = nullptr;
    if (isSparse) {
       d_numActive = mPreData->getCudaNumActive();
       pvAssert(d_numActive);
       d_activeIndices = mPreData->getCudaActiveIndices();
       pvAssert(d_activeIndices);
+   }
+   else {
+      d_PreData = mPreData->getCudaDataStore();
+      pvAssert(d_PreData);
    }
 
    mRecvKernel->setArgs(
@@ -186,12 +189,12 @@ void PresynapticPerspectiveGPUDelivery::initializeRecvKernelArgs() {
          mDevicePatches,
          mDeviceGSynPatchStart,
 
-         d_PreData,
          d_WData,
          d_PostGSyn,
          d_PatchToDataLookup,
 
          isSparse,
+         d_PreData,
          d_numActive,
          d_activeIndices);
 }

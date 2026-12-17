@@ -27,44 +27,46 @@ void CudaRecvPre::setArgs(
       /* Patch* */ CudaBuffer *patches,
       /* size_t* */ CudaBuffer *gSynPatchStart,
 
-      /* float* */ CudaBuffer *preData,
       /* float* */ CudaBuffer *weights,
       /* float* */ CudaBuffer *postGSyn,
       /* int* */ CudaBuffer *patch2datalookuptable,
 
       bool isSparse,
-      /*unsigned long*/ CudaBuffer *numActive,
-      /*unsigned int*/ CudaBuffer *activeIndices) {
-    mParams.nbatch     = nbatch;
-    mParams.numPreExt  = numPreExt;
-    mParams.numPostRes = numPostRes;
+      // preData is used if isSparse is false; numActive, activeEntries are used if isSparse is true
+      /* float* */ CudaBuffer *preData,
+      /* long* */ CudaBuffer *numActive,
+      /* SparseEntry<float>* */ CudaBuffer *activeEntries) {
+   mParams.nbatch     = nbatch;
+   mParams.numPreExt  = numPreExt;
+   mParams.numPostRes = numPostRes;
 
-    mParams.nxp = nxp;
-    mParams.nyp = nyp;
-    mParams.nfp = nfp;
+   mParams.nxp = nxp;
+   mParams.nyp = nyp;
+   mParams.nfp = nfp;
 
-    mParams.sy            = sy;
-    mParams.syw           = syw;
-    mParams.dt_factor     = dt_factor;
-    mParams.sharedWeights = sharedWeights;
-    mParams.channelCode   = channelCode;
+   mParams.sy            = sy;
+   mParams.syw           = syw;
+   mParams.dt_factor     = dt_factor;
+   mParams.sharedWeights = sharedWeights;
+   mParams.channelCode   = channelCode;
 
-    mParams.patches        = (PV::Patch *)patches->getPointer();
-    mParams.gSynPatchStart = (size_t *)gSynPatchStart->getPointer();
+   mParams.patches        = (PV::Patch *)patches->getPointer();
+   mParams.gSynPatchStart = (size_t *)gSynPatchStart->getPointer();
 
-    mParams.preData               = (float *)preData->getPointer();
-    mParams.weights               = (float *)weights->getPointer();
-    mParams.postGSyn              = (float *)postGSyn->getPointer();
-    mParams.patch2datalookuptable = (int *)patch2datalookuptable->getPointer();
+   mParams.weights               = (float *)weights->getPointer();
+   mParams.postGSyn              = (float *)postGSyn->getPointer();
+   mParams.patch2datalookuptable = (int *)patch2datalookuptable->getPointer();
 
-    mParams.isSparse = isSparse;
-   if (activeIndices) {
+   mParams.isSparse = isSparse;
+   if (isSparse) {
+      mParams.preData       = nullptr;
       mParams.numActive     = (long *)numActive->getPointer();
-      mParams.activeIndices = (PV::SparseEntry<float> *)activeIndices->getPointer();
+      mParams.activeEntries = (PV::SparseEntry<float> *)activeEntries->getPointer();
    }
    else {
-      mParams.activeIndices = NULL;
-      mParams.numActive     = NULL;
+      mParams.preData       = (float *)preData->getPointer();
+      mParams.activeEntries = nullptr;
+      mParams.numActive     = nullptr;
    }
 
    setArgsFlag();

@@ -7,7 +7,7 @@
 namespace PVCuda {
 
 // Kernel code
-__global__ void HyPerLayer_recv_pre(recv_pre_params params, int batchIdx) {
+__global__ void HyPerLayer_recv_pre(recvPreParams params, int batchIdx) {
    unsigned int kPreExt;
    float a;
    PV::Patch patch;
@@ -30,16 +30,20 @@ __global__ void HyPerLayer_recv_pre(recv_pre_params params, int batchIdx) {
       }
    }
 
-   unsigned int neuronIndex = tIndex / fullPatchSize;
+   int neuronIndex = tIndex / fullPatchSize;
 
-   int preBatchOffset = batchIdx * params.numPreExt;
    if (params.isSparse) {
-      kPreExt = params.activeIndices[neuronIndex + preBatchOffset].index;
-      a       = params.activeIndices[neuronIndex + preBatchOffset].value;
+      long entryIndex =  0L;
+      for (int b = 0; b < batchIdx; ++b) {
+         entryIndex += params.numActive[b];
+      }
+      kPreExt = params.activeEntries[entryIndex + neuronIndex].index;
+      a       = params.activeEntries[entryIndex + neuronIndex].value;
    }
    else {
-      kPreExt = neuronIndex;
-      a       = params.preData[kPreExt + preBatchOffset] * params.dt_factor;
+      kPreExt            = neuronIndex;
+      int preBatchOffset = batchIdx * params.numPreExt;
+      a                  = params.preData[preBatchOffset + kPreExt] * params.dt_factor; // Bug? dt_factor also applied later
    }
 
    if (a == 0) {
