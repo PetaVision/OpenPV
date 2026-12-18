@@ -256,6 +256,7 @@ void PostsynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
          int delay                            = mArborList->getDelay(arbor);
          PVLayerCube activityCube             = mPreData->getPublisher()->createCube(delay);
          long numItems                        = activityCube.numItems;
+         std::size_t numBytes                 = static_cast<std::size_t>(numItems) * sizeof(float);
          int nbatch                           = activityCube.loc.nbatch;
          PVCuda::CudaBuffer *cudaPreDataStore = mPreData->getCudaDataStore();
 
@@ -278,7 +279,8 @@ void PostsynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
             else {
                h_preDataStore = activityCube.data[b];
             }
-            cudaPreDataStore->copyToDevice(h_preDataStore, numItems, b * numItems);
+            std::size_t offset = static_cast<std::size_t>(b) * numBytes;
+            cudaPreDataStore->copyToDevice(h_preDataStore, numBytes, offset);
          }
          pvAssert(cudaPreDataStore);
          // Device now has updated

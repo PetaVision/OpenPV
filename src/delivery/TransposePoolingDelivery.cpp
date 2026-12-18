@@ -536,12 +536,14 @@ void TransposePoolingDelivery::deliverGPU(float *destBuffer) {
    if (mPreData->getUpdatedCudaDataStoreFlag()) {
       PVLayerCube activityCube           = mPreData->getPublisher()->createCube(0 /*delay*/);
       long numItems                      = activityCube.numItems;
+      std::size_t numBytes               = static_cast<std::size_t>(numItems) * sizeof(float);
       int nbatch                         = activityCube.loc.nbatch;
       PVCuda::CudaBuffer *d_preDataStore = mPreData->getCudaDataStore();
       pvAssert(d_preDataStore);
       for (int b = 0; b < nbatch; ++b) {
          float const *h_preDataStore = activityCube.data[b];
-         d_preDataStore->copyToDevice(h_preDataStore, numItems, b * numItems);
+         std::size_t offset = static_cast<std::size_t>(b) * numBytes;
+         d_preDataStore->copyToDevice(h_preDataStore, offset, offset);
       }
       // Device now has updated
       mPreData->setUpdatedCudaDataStoreFlag(false);

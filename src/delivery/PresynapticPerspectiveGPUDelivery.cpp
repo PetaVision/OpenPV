@@ -222,7 +222,7 @@ void PresynapticPerspectiveGPUDelivery::deliver(float *destBuffer) {
          PVCuda::CudaBuffer *d_preDataStore = mPreData->getCudaDataStore();
          pvAssert(d_preDataStore);
          std::size_t numBytes = static_cast<std::size_t>(activityCube.numItems) * sizeof(float);
-         int nbatch    = activityCube.loc.nbatch;
+         int nbatch           = activityCube.loc.nbatch;
 
          if (activityCube.isSparse) {
             // Copy active indices and num active
