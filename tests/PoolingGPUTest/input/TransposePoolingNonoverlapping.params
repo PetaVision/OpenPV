@@ -6,7 +6,7 @@ HyPerCol "Column" = {
     progressInterval                    = 1;
     writeProgressToErr                  = false;
     verifyWrites                        = true;
-    outputPath                          = "output/TransposePoolingNonoverapping";
+    outputPath                          = "output/TransposePoolingNonoverlapping";
     printParamsFilename                 = "pv.params";
     randomSeed                          = 1470694687;
     nx                                  = 8;
@@ -14,7 +14,7 @@ HyPerCol "Column" = {
     nbatch                              = 1;
     initializeFromCheckpointDir         = "";
     checkpointWrite                     = false;
-    lastCheckpointDir                   = "output/TransposePoolingNonoverapping/Last";
+    lastCheckpointDir                   = "output/TransposePoolingNonoverlapping/Last";
     errorOnNotANumber                   = false;
 };
 
@@ -128,7 +128,7 @@ PoolingIndexLayer "PostIndexLayerCPU" = {
     initialWriteTime = 1;
     mirrorBCflag = false;
     valueBC = 0.0;
-    sparseLayer = 0;
+    sparseLayer = false;
     InitVType = "ZeroV";
     phase = 2;
     triggerLayerName = NULL;
@@ -172,11 +172,12 @@ HyPerLayer "Comparison" = {
     nf                                  = 4;
     phase                               = 4;
     mirrorBCflag                        = true;
-    InitVType                           = "ZeroV";
     triggerLayerName                    = NULL;
-    writeStep                           = -1;
-    sparseLayer                         = false;
+    InitVType                           = "ZeroV";
     updateGpu                           = false;
+    sparseLayer                         = false;
+    writeStep                           = 1;
+    initialWriteTime                    = 1;
 };
 
 IdentConn "BackwardPoolingDestinationCPUToComparison" = {

@@ -543,7 +543,7 @@ void TransposePoolingDelivery::deliverGPU(float *destBuffer) {
       for (int b = 0; b < nbatch; ++b) {
          float const *h_preDataStore = activityCube.data[b];
          std::size_t offset = static_cast<std::size_t>(b) * numBytes;
-         d_preDataStore->copyToDevice(h_preDataStore, offset, offset);
+         d_preDataStore->copyToDevice(h_preDataStore, numBytes, offset);
       }
       // Device now has updated
       mPreData->setUpdatedCudaDataStoreFlag(false);

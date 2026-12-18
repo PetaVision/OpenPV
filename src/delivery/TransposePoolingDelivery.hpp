@@ -101,8 +101,10 @@ class TransposePoolingDelivery : public BaseDelivery {
 
    TransposePatchSize *mPatchSize   = nullptr;
    ImpliedWeightsPair *mWeightsPair = nullptr;
-   BasePublisherComponent *mOriginalPostIndexData =
-         nullptr; // Used by deliverPresynapticPerspective
+
+   BasePublisherComponent *mOriginalPostIndexData = nullptr;
+   // Used by deliverPresynapticPerspective
+
    BasePublisherComponent *mOriginalPreData = nullptr; // Used by deliverGPU
    LayerInputBuffer *mOriginalPostGSyn      = nullptr; // Used by deliverGPU
 
